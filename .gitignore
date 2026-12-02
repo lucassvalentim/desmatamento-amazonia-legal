@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Ambiente virtual
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs
+.vscode/
+.idea/
+
+# Dados brutos
+data/raw/
+data/processed/
+
+# Credenciais
+.env
+.streamlit/secrets.toml
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

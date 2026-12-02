@@ -1,0 +1,14 @@
+spatial:
+  grid_size_m: 10000
+  crs: "+proj=laea +lat_0=-5 +lon_0=-60 +ellps=GRS80 +units=m +no_defs +type=crs"
+temporal:
+  start: 2008
+  end: 2025
+sources:
+  boundary_url: https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/amazonia_legal/2024/Limites_Amazonia_Legal_2024_shp.zip
+  municipalities_url: https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/amazonia_legal/2024/Mun_Amazonia_Legal_2024_shp.zip
+  prodes_url: https://terrabrasilis.dpi.inpe.br/download/dataset/legal-amz-prodes/vector/yearly_deforestation_amazonia_legal_v20261119.zip
+  prodes_file: data/raw/inpe/prodes/yearly_deforestation_amazonia_legal_v20261119.shp
+  year_column: year
+  # Optional: independently validated annual observation coverage, with year column.
+  coverage_file: null

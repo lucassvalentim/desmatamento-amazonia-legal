@@ -1,18 +1,27 @@
 name: amazon_risk
+
 channels:
   - conda-forge
+
 dependencies:
   - python=3.12
-  - geopandas>=1.0
-  - shapely>=2
-  - pyogrio
-  - pyarrow
-  - pandas
+  - pip
+  - pandas>=2.2
   - numpy
-  - requests
+  - pyarrow>=15
+  - geopandas>=1.0
+  - shapely>=2.0
+  - pyogrio>=0.7
+  - mapclassify>=2.6
+  - requests>=2.31
+  - scipy>=1.11
+  - scikit-learn>=1.4
+  - matplotlib>=3.8
+  - seaborn>=0.13
+  - plotly>=5.24
+  - streamlit>=1.50
+  - jupyterlab>=4.0
+  - ipykernel
   - pyyaml
   - pytest
-  - scipy
-  - scikit-learn
-  - jupyterlab
   - tqdm

@@ -16,7 +16,6 @@ env/
 
 # Dados brutos
 data/raw/
-data/processed/
 
 # Credenciais
 .env

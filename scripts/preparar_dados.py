@@ -32,12 +32,12 @@ INDICADORES_SIDRA = {
 def ler_municipios():
     """Lê a malha municipal e deixa só as colunas que usamos."""
     mun = gpd.read_file(ARQ_MUNICIPIOS).to_crs(CRS_AREA)
-    # AREA_INT considera apenas a área dentro da Amazônia Legal.
-    mun = mun[["CD_MUN", "NM_MUN", "SIGLA_UF", "AREA_INT", "geometry"]]
-    mun = mun.rename(columns={"AREA_INT": "area_mun_km2"})
+    # AREA_INT: área dentro da Amazônia Legal (usada com o desmatamento, que também é só de dentro).
+    # AREA_TOT: área total do município (usada com o rebanho, que o IBGE informa para o município inteiro).
+    mun = mun[["CD_MUN", "NM_MUN", "SIGLA_UF", "AREA_INT", "AREA_TOT", "geometry"]]
+    mun = mun.rename(columns={"AREA_INT": "area_mun_km2", "AREA_TOT": "area_tot_km2"})
     mun["CD_MUN"] = mun["CD_MUN"].astype(str)
     return mun
-
 
 # Recorte do PRODES pelos municípios (INPE x IBGE)
 def recortar_prodes(mun):
@@ -120,6 +120,7 @@ def baixar_sidra(nome, tabela, variavel, filtro_extra):
     tabela_limpa = pd.DataFrame({
         "CD_MUN": bruto["D1C"],
         "ano": bruto["D3C"].astype(int),
+        # O SIDRA usa símbolos como "-" ou "..." para dado ausente: viram NaN
         nome: pd.to_numeric(bruto["V"], errors="coerce"),
     })
     return tabela_limpa
@@ -149,14 +150,15 @@ def montar_painel(mun, pedacos, indicadores):
 
 
 #  Tabela com um registro por município (para as perguntas e o ML)
-def montar_indicadores_municipais(painel, ano_ini=2008, ano_fim=2024, ano_pib=2021):
-    """Resume os indicadores por município para as análises e o ML."""
-    # 2008–2024: período comum; 2021: referência conjunta de PIB e população.
+def montar_indicadores_municipais(painel, ano_ini=2008, ano_fim=2025, anos_pib=(2008, 2021)):
+    # 2008–2025: período do desmatamento e do rebanho.
+    # 2008–2021: anos com PIB e população juntos (2010 fica de fora: ano de Censo).
     periodo = painel[painel["ano"].between(ano_ini, ano_fim)]
     base = periodo.groupby(
-        ["CD_MUN", "NM_MUN", "SIGLA_UF", "area_mun_km2"], as_index=False
+        ["CD_MUN", "NM_MUN", "SIGLA_UF", "area_mun_km2", "area_tot_km2"], as_index=False
     )["area_km2"].sum()
     base = base.rename(columns={"area_km2": "desm_km2_periodo"})
+    # Desmatamento é só de dentro da Amazônia Legal, então divide pela área de dentro
     base["pct_desmatado_periodo"] = 100 * base["desm_km2_periodo"] / base["area_mun_km2"]
 
     def valor_no_ano(coluna, ano):
@@ -165,15 +167,18 @@ def montar_indicadores_municipais(painel, ano_ini=2008, ano_fim=2024, ano_pib=20
     base = base.set_index("CD_MUN")
     base["rebanho_inicio"] = valor_no_ano("rebanho_bovino", ano_ini)
     base["rebanho_fim"] = valor_no_ano("rebanho_bovino", ano_fim)
-    # Variação por km²: compara municípios de tamanhos diferentes e evita divisão por zero
+    # Rebanho é do município inteiro, então divide pela área TOTAL do município
     base["var_rebanho_por_km2"] = (
         base["rebanho_fim"] - base["rebanho_inicio"]
-    ) / base["area_mun_km2"]
-    base["densidade_rebanho_fim"] = base["rebanho_fim"] / base["area_mun_km2"]
-    base["populacao_ref"] = valor_no_ano("populacao", ano_pib)
-    base["pib_per_capita_ref"] = (
-        valor_no_ano("pib_mil_reais", ano_pib) * 1000 / base["populacao_ref"]
-    )
+    ) / base["area_tot_km2"]
+    base["densidade_rebanho_fim"] = base["rebanho_fim"] / base["area_tot_km2"]
+
+    # PIB per capita calculado ano a ano, só nos anos com PIB e população.
+    # Em 2010 não há estimativa de população, então a conta dá vazio e a média ignora.
+    renda = painel[painel["ano"].between(*anos_pib)].copy()
+    renda["pib_pc"] = renda["pib_mil_reais"] * 1000 / renda["populacao"]
+    base["populacao_ref"] = renda.groupby("CD_MUN")["populacao"].mean()
+    base["pib_per_capita_ref"] = renda.groupby("CD_MUN")["pib_pc"].mean()
     return base.reset_index()
 
 

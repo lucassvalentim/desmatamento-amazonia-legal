@@ -16,11 +16,11 @@ O projeto integra dados de desmatamento, pecuária e indicadores econômicos mun
 
 ## Fontes de dados
 
-| Fonte | Dados utilizados |
-|---|---|
-| [INPE / PRODES](https://terrabrasilis.dpi.inpe.br/) | Polígonos de desmatamento anual |
-| [IBGE](https://www.ibge.gov.br/) | Malha territorial dos municípios da Amazônia Legal |
-| [IBGE / SIDRA](https://sidra.ibge.gov.br/) | Rebanho bovino, PIB municipal e população |
+| Fonte                                               | Dados utilizados                                   |
+| --------------------------------------------------- | -------------------------------------------------- |
+| [INPE / PRODES](https://terrabrasilis.dpi.inpe.br/) | Polígonos de desmatamento anual                    |
+| [IBGE](https://www.ibge.gov.br/)                    | Malha territorial dos municípios da Amazônia Legal |
+| [IBGE / SIDRA](https://sidra.ibge.gov.br/)          | Rebanho bovino, PIB municipal e população          |
 
 ## Estrutura do projeto
 
@@ -37,6 +37,7 @@ O projeto integra dados de desmatamento, pecuária e indicadores econômicos mun
 │   └── audit_prodes.py        # Auditoria dos dados do PRODES
 ├── app.py                     # Dashboard interativo
 ├── setup.sh                   # Configuração do ambiente
+├── environment-dev.yml        # Dependências do projeto pelo conda
 ├── requirements.txt           # Dependências do projeto
 ├── .gitignore
 └── README.md
@@ -159,6 +160,6 @@ Caso o ambiente Conda `amazon_risk` já esteja configurado com as dependências 
 
 Projeto desenvolvido como trabalho final da disciplina de Ferramentas para Data Science.
 
-**Universidade Federal de São João del-Rei — UFSJ**  
-Departamento de Ciência da Computação — DCOMP  
+**Universidade Federal de São João del-Rei — UFSJ**
+Departamento de Ciência da Computação — DCOMP
 2026

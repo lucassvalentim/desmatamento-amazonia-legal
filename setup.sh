@@ -7,6 +7,6 @@ cd "$(dirname "$0")"
 mkdir -p data/raw data/processed
 
 # Criar o ambiente Conda
-conda env create -f environment.yml
+conda env create -f environment-dev.yml
 
 printf '\nExecute: conda activate amazon_risk\n'

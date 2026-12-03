@@ -142,6 +142,8 @@ streamlit run app.py
 
 O dashboard estará disponível no navegador, normalmente em [http://localhost:8501](http://localhost:8501).
 
+Outra alternativa é acessá-lo online, no link: [desmatamento-amazonia-legal-8zdyvjwewx7tkwemwgzlu2.streamlit.app](https://desmatamento-amazonia-legal-8zdyvjwewx7tkwemwgzlu2.streamlit.app/)
+
 Caso o ambiente Conda `amazon_risk` já esteja configurado com as dependências necessárias, também é possível utilizá-lo diretamente para executar a aplicação, sem criar um novo ambiente virtual.
 
 ## Tecnologias utilizadas

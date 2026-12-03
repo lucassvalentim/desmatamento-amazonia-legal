@@ -120,7 +120,6 @@ def baixar_sidra(nome, tabela, variavel, filtro_extra):
     tabela_limpa = pd.DataFrame({
         "CD_MUN": bruto["D1C"],
         "ano": bruto["D3C"].astype(int),
-        # O SIDRA usa símbolos como "-" ou "..." para dado ausente: viram NaN
         nome: pd.to_numeric(bruto["V"], errors="coerce"),
     })
     return tabela_limpa
